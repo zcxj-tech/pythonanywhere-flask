@@ -1,7 +1,7 @@
 import sys
 import time
 import platform
-from flask import Flask, jsonify
+from flask import Flask, jsonify, request
 from flask_sqlalchemy import SQLAlchemy
 
 app = Flask(__name__)
@@ -75,7 +75,6 @@ def get_all_users():
 # 添加用户的接口
 @app.route("/api/users", methods=["POST"])
 def add_user():
-    from flask import request
     try:
         # 获取请求数据
         data = request.get_json()
